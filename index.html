@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVGuard - Analizues CV dhe Kontrollues Mashtrimit AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CVGuard</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#analyzer">Analiza CV</a></li>
+                    <li><a href="#scam-checker">Kontrollues Mashtrimit</a></li>
+                    <li><a href="#middleman">Shërbimi i Ndërmjetësit</a></li>
+                    <li><a href="#payments">Pagesat</a></li>
+                    <li><a href="#features">Karakteristikat</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">CVGuard - Analizues CV dhe Kontrollues Mashtrimit AI</h1>
+                <p class="hero-subtitle">Analizë e avancuar me inteligjencë artificiale për verifikimin e autenticitetit të CV-së dhe zbulimin e mashtrimeve potenciale</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('analyzer')">
+                        <i class="fas fa-file-upload"></i> Analizo CV-në
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('scam-checker')">
+                        <i class="fas fa-search"></i> Kontrollo Mashtrimet
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-user-check"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="analyzer" class="analyzer-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Analizuesi i CV-së</h2>
+                    <p>Ngarkoni CV-në tuaj për analizë të plotë me AI</p>
+                </div>
+                
+                <div class="analyzer-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Lëreni CV-në këtu</h3>
+                            <p>ose klikoni për të shfletoni</p>
+                            <p class="file-types">Të mbështura: PDF, DOC, DOCX (Maks 10MB)</p>
+                            <input type="file" id="fileInput" accept=".pdf,.doc,.docx" hidden>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-options">
+                        <h3>Opsionet e Analizës</h3>
+                        <div class="options-grid">
+                            <label class="option-card">
+                                <input type="checkbox" checked>
+                                <div class="option-content">
+                                    <i class="fas fa-spell-check"></i>
+                                    <span>Gramatika & Drejtshkrimi</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" checked>
+                                <div class="option-content">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Vlerësimi i Aftësive</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" checked>
+                                <div class="option-content">
+                                    <i class="fas fa-history"></i>
+                                    <span>Verifikimi i Përvojës</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" checked>
+                                <div class="option-content">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Verifikimi i Arsimit</span>
+                                </div>
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" id="analyzeBtn" disabled>
+                            <i class="fas fa-microscope"></i> Fillo Analizën
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="results-container" id="resultsContainer" style="display: none;">
+                    <div class="results-header">
+                        <h3>Rezultatet e Analizës</h3>
+                        <div class="score-display">
+                            <span class="score-label">Pikët e Përgjithshme:</span>
+                            <span class="score-value" id="scoreValue">85%</span>
+                        </div>
+                    </div>
+                    <div class="results-content" id="resultsContent">
+                        <!-- Rezultatet do të popullohen këtu -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scam-checker" class="scam-checker-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Kontrollues i Mashtrimeve</h2>
+                    <p>Analizoni postimet për punë dhe mesazhet e rekrutimit për mashtrime potenciale</p>
+                </div>
+                
+                <div class="scam-checker-container">
+                    <div class="input-tabs">
+                        <button class="tab-btn active" data-tab="text">Input Teksti</button>
+                        <button class="tab-btn" data-tab="url">Kontroll URL</button>
+                        <button class="tab-btn" data-tab="email">Analizë Email</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="text-tab">
+                        <textarea id="scamTextInput" placeholder="Hidhni postimin për punë, mesazhin e rekrutimit, ose përmbajtjen dyshohëse këtu..."></textarea>
+                        <button class="btn btn-primary" id="checkScamBtn">
+                            <i class="fas fa-shield-alt"></i> Kontrollo për Mashtrime
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content" id="url-tab">
+                        <input type="url" id="scamUrlInput" placeholder="Vendosni URL-në për të kontrolluar...">
+                        <button class="btn btn-primary" id="checkUrlBtn">
+                            <i class="fas fa-link"></i> Kontrollo URL-në
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content" id="email-tab">
+                        <textarea id="emailInput" placeholder="Hidhni përmbajtjen e email-it duke përfshirë kryet nëse janë të disponueshëm..."></textarea>
+                        <button class="btn btn-primary" id="checkEmailBtn">
+                            <i class="fas fa-envelope"></i> Analizo Email-in
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="scam-results" id="scamResults" style="display: none;">
+                    <div class="risk-indicator">
+                        <div class="risk-meter">
+                            <div class="risk-level" id="riskLevel"></div>
+                        </div>
+                        <span class="risk-text" id="riskText">Duke analizuar...</span>
+                    </div>
+                    <div class="scam-details" id="scamDetails">
+                        <!-- Rezultatet e analizës së mashtrimeve do të shfaqen këtu -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="middleman" class="middleman-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Shërbimi i Ndërmjetësit</h2>
+                    <p>Blejoni në internet me siguri të plotë duke përdorur shërbimin tonë të ndërmjetësit të besueshëm</p>
+                </div>
+                
+                <div class="middleman-container">
+                    <div class="middleman-tabs">
+                        <button class="middleman-tab-btn active" data-tab="create">Krijo Transaksion</button>
+                        <button class="middleman-tab-btn" data-tab="verify">Verifiko Transaksion</button>
+                        <button class="middleman-tab-btn" data-tab="track">Segu gjendjen</button>
+                    </div>
+                    
+                    <div class="middleman-tab-content active" id="create-tab">
+                        <div class="transaction-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="buyerName">Emri i Blerësit</label>
+                                    <input type="text" id="buyerName" placeholder="Emri juaj i plotë">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sellerName">Emri i Shitësit</label>
+                                    <input type="text" id="sellerName" placeholder="Emri i shitësit">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="itemDescription">Përshkrimi i Artikullit</label>
+                                    <textarea id="itemDescription" placeholder="Përshkruani artikullin që po blini"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="amount">Shuma (€)</label>
+                                    <input type="number" id="amount" placeholder="0.00" step="0.01" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="paymentMethod">Metoda e Pagesës</label>
+                                    <select id="paymentMethod">
+                                        <option value="">Zgjidhni metodën</option>
+                                        <option value="bank-transfer">Transfer Bankar</option>
+                                        <option value="paypal">PayPal</option>
+                                        <option value="credit-card">Kartë Krediti</option>
+                                        <option value="crypto">Kriptovaluta</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="deliveryMethod">Metoda e Dorëzimit</label>
+                                    <select id="deliveryMethod">
+                                        <option value="">Zgjidhni metodën</option>
+                                        <option value="pickup">Marrje personale</option>
+                                        <option value="courier">Kurier</option>
+                                        <option value="postal">Postë</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="deliveryAddress">Adresa e Dorëzimit</label>
+                                    <input type="text" id="deliveryAddress" placeholder="Adresa juaj">
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="createTransactionBtn">
+                                <i class="fas fa-shield-alt"></i> Krijo Transaksion të Sigurt
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="middleman-tab-content" id="verify-tab">
+                        <div class="verification-form">
+                            <div class="form-group">
+                                <label for="transactionId">ID e Transaksionit</label>
+                                <input type="text" id="transactionId" placeholder="Vendosni ID-në e transaksionit">
+                            </div>
+                            <div class="form-group">
+                                <label for="verificationCode">Kodi i Verifikimit</label>
+                                <input type="text" id="verificationCode" placeholder="Kodi 6-shifror">
+                            </div>
+                            <button class="btn btn-primary" id="verifyTransactionBtn">
+                                <i class="fas fa-check-circle"></i> Verifiko Transaksionin
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="middleman-tab-content" id="track-tab">
+                        <div class="tracking-form">
+                            <div class="form-group">
+                                <label for="trackingId">ID e Transaksionit për Gjurmim</label>
+                                <input type="text" id="trackingId" placeholder="Vendosni ID-në e transaksionit">
+                            </div>
+                            <button class="btn btn-primary" id="trackTransactionBtn">
+                                <i class="fas fa-search"></i> Segu gjendjen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="middleman-results" id="middlemanResults" style="display: none;">
+                    <div class="transaction-status">
+                        <div class="status-indicator" id="statusIndicator"></div>
+                        <span class="status-text" id="statusText">Duke procesuar...</span>
+                    </div>
+                    <div class="transaction-details" id="transactionDetails">
+                        <!-- Detajet e transaksionit do të shfaqen këtu -->
+                    </div>
+                </div>
+                
+                <div class="protection-info">
+                    <h3>Pse të përdorni shërbimin tonë të ndërmjetësit?</h3>
+                    <div class="protection-grid">
+                        <div class="protection-item">
+                            <i class="fas fa-lock"></i>
+                            <h4>Pagesë e Sigurt</h4>
+                            <p>Paratë tuaja mbahen në një llogari të sigurt derisa të merrni artikullin</p>
+                        </div>
+                        <div class="protection-item">
+                            <i class="fas fa-user-shield"></i>
+                            <h4>Verifikim i Shitësit</h4>
+                            <p>Verifikojmë identitetin dhe historikun e shitësit përpara transaksionit</p>
+                        </div>
+                        <div class="protection-item">
+                            <i class="fas fa-box-check"></i>
+                            <h4>Inspektim i Artikullit</h4>
+                            <p>Artikulli inspektohet për të siguruar që përmbush përshkrimin</p>
+                        </div>
+                        <div class="protection-item">
+                            <i class="fas fa-handshake"></i>
+                            <h4>Zgjidhje Disputesh</h4>
+                            <p>Ndihmë në zgjidhjen e çdo problemi që mund të ndodhë</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="payments" class="payments-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Pagesat</h2>
+                    <p>Sistemi i pagesaveve të sigurta dhe të shpejta për të gjitha shërbimet tona</p>
+                </div>
+                
+                <div class="payments-container">
+                    <div class="payment-tabs">
+                        <button class="payment-tab-btn active" data-tab="process">Proceso Pagesë</button>
+                        <button class="payment-tab-btn" data-tab="history">Historiku</button>
+                        <button class="payment-tab-btn" data-tab="methods">Metoda</button>
+                    </div>
+                    
+                    <div class="payment-tab-content active" id="process-tab">
+                        <div class="payment-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="paymentType">Lloji i Pagesës</label>
+                                    <select id="paymentType">
+                                        <option value="">Zgjidhni llojin</option>
+                                        <option value="cv-analysis">Analizë CV</option>
+                                        <option value="scam-check">Kontroll Mashtrimi</option>
+                                        <option value="middleman-fee">Tarifa Ndërmjetësi</option>
+                                        <option value="premium">Anëtarësim Premium</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="paymentAmount">Shuma (€)</label>
+                                    <input type="number" id="paymentAmount" placeholder="0.00" step="0.01" min="0">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="paymentMethod">Metoda e Pagesës</label>
+                                    <select id="paymentMethod">
+                                        <option value="">Zgjidhni metodën</option>
+                                        <option value="credit-card">Kartë Krediti</option>
+                                        <option value="debit-card">Kartë Debiti</option>
+                                        <option value="paypal">PayPal</option>
+                                        <option value="bank-transfer">Transfer Bankar</option>
+                                        <option value="crypto">Kriptovaluta</option>
+                                        <option value="apple-pay">Apple Pay</option>
+                                        <option value="google-pay">Google Pay</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="paymentEmail">Email për Faturë</label>
+                                    <input type="email" id="paymentEmail" placeholder="email@shembull.com">
+                                </div>
+                            </div>
+                            
+                            <div class="payment-method-details">
+                                <!-- Detajet e metodës së pagesës do të shfaqen këtu -->
+                            </div>
+                            
+                            <div class="payment-summary">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">€0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Taksa (20%):</span>
+                                    <span id="tax">€0.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="total">€0.00</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="processPaymentBtn">
+                                <i class="fas fa-credit-card"></i> Proceso Pagesën
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-tab-content" id="history-tab">
+                        <div class="payment-history">
+                            <div class="history-filters">
+                                <div class="form-group">
+                                    <label for="historyFilter">Filtro sipas:</label>
+                                    <select id="historyFilter">
+                                        <option value="all">Të gjitha pagesat</option>
+                                        <option value="cv-analysis">Analizë CV</option>
+                                        <option value="scam-check">Kontroll Mashtrimi</option>
+                                        <option value="middleman-fee">Tarifa Ndërmjetësi</option>
+                                        <option value="premium">Anëtarësim Premium</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dateFilter">Perioda:</label>
+                                    <select id="dateFilter">
+                                        <option value="all">Të gjitha kohët</option>
+                                        <option value="today">Sot</option>
+                                        <option value="week">Java e fundit</option>
+                                        <option value="month">Muaji i fundit</option>
+                                        <option value="year">Viti i fundit</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="history-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Data</th>
+                                            <th>Lloji</th>
+                                            <th>Shuma</th>
+                                            <th>Metoda</th>
+                                            <th>Statusi</th>
+                                            <th>Veprim</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="paymentHistoryBody">
+                                        <!-- Historiku i pagesave do të ngarkohet këtu -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-tab-content" id="methods-tab">
+                        <div class="payment-methods">
+                            <h3>Metoda të Pagesave të Pranuara</h3>
+                            <div class="methods-grid">
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <h4>Karta Krediti/Debiti</h4>
+                                    <p>VISA, MasterCard, American Express</p>
+                                    <div class="method-features">
+                                        <span class="feature-tag">Procesim i shpejtë</span>
+                                        <span class="feature-tag">Siguri e lartë</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fab fa-paypal"></i>
+                                    </div>
+                                    <h4>PayPal</h4>
+                                    <p>Pagesa e sigurt dhe e shpejtë</p>
+                                    <div class="method-features">
+                                        <span class="feature-tag">Proteksion blerësi</span>
+                                        <span class="feature-tag">Pa kosto shtesë</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fas fa-university"></i>
+                                    </div>
+                                    <h4>Transfer Bankar</h4>
+                                    <p>Transfer direkt nga llogaria juaj</p>
+                                    <div class="method-features">
+                                        <span class="feature-tag">Siguri maksimale</span>
+                                        <span class="feature-tag">Për shuma të mëdha</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fab fa-bitcoin"></i>
+                                    </div>
+                                    <h4>Kriptovaluta</h4>
+                                    <p>Bitcoin, Ethereum, dhe të tjera</p>
+                                    <div class="method-features">
+                                        <span class="feature-tag">Anonimitet</span>
+                                        <span class="feature-tag">Tarifa të ulëta</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fab fa-apple"></i>
+                                    </div>
+                                    <h4>Apple Pay</h4>
+                                    <p>Pagesa me pajisjet Apple</p>
+                                    <div class="method-features">
+                                        <span class="feature-tag">Një klik</span>
+                                        <span class="feature-tag">Biometrik</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fab fa-google"></i>
+                                    </div>
+                                    <h4>Google Pay</h4>
+                                    <p>Pagesa me llogarinë Google</p>
+                                    <div class="method-features">
+                                        <span class="feature-tag">Integrim i lehtë</span>
+                                        <span class="feature-tag">Siguri e lartë</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="security-info">
+                                <h3>Siguria e Pagesave</h3>
+                                <div class="security-features">
+                                    <div class="security-item">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <div>
+                                            <h4>Enkriptim SSL</h4>
+                                            <p>Të dhënat e pagesave tuaj janë të enkriptuara me teknologjinë më të fundit SSL</p>
+                                        </div>
+                                    </div>
+                                    <div class="security-item">
+                                        <i class="fas fa-lock"></i>
+                                        <div>
+                                            <h4>PCI DSS Compliant</h4>
+                                            <p>Respektimi i standardeve më të larta të sigurisë së industrisë së pagesave</p>
+                                        </div>
+                                    </div>
+                                    <div class="security-item">
+                                        <i class="fas fa-user-shield"></i>
+                                        <div>
+                                            <h4>Mbrojtje Kundër Mashtrimit</h4>
+                                            <p>Sistemi ynë zbulon dhe parandalon transaksione fraudulente</p>
+                                        </div>
+                                    </div>
+                                    <div class="security-item">
+                                        <i class="fas fa-history"></i>
+                                        <div>
+                                            <h4>Gjurmim i Transaksioneve</h4>
+                                            <p>Të gjitha transaksionet regjistrohen dhe mund të gjurmohen në çdo moment</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-results" id="paymentResults" style="display: none;">
+                    <div class="payment-status">
+                        <div class="status-indicator" id="paymentStatusIndicator"></div>
+                        <span class="status-text" id="paymentStatusText">Duke procesuar...</span>
+                    </div>
+                    <div class="payment-details" id="paymentDetails">
+                        <!-- Detajet e pagesës do të shfaqen këtu -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Karakteristikat Kryesore</h2>
+                    <p>Aftësi të avancuara AI për verifikim të plotë</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Analizë me AI</h3>
+                        <p>Algoritme mësimi të makinës të stërvuara në miliona CV-ve dhe modeleve mashtrimesh</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Rezultatet e Atypërmë</h3>
+                        <p>Merrni analizë të plotë brenda sekondash, jo orësh ose ditësh</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Privatësia e Parë</h3>
+                        <p>Të dhënat tuaja janë të enkriptuara dhe kurrë nuk ndahen me palët e treta</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Mbështim Gjuhësh</h3>
+                        <p>Analizoni CV-të dhe përmbajtjen në mbi 50 gjuhë</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Raporte të Detajuara</h3>
+                        <p>Përmbledhje të thella me rekomandime të veçanta</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync"></i>
+                        </div>
+                        <h3>Përditësimet e Rregullta</h3>
+                        <p>Mësim i vazhdueshë nga modele të reja mashtrimesh dhe trendet e CV-ve</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>CVGuard</span>
+                    </div>
+                    <p>Mbrojtja e kërkuesve të punës nga mashtrimet dhe sigurimi i mundësive autentike karriere</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Linkat e Shpejtë</h4>
+                    <ul class="quick-links">
+                        <li><a href="#analyzer">Analiza CV</a></li>
+                        <li><a href="#scam-checker">Kontrollues Mashtrimit</a></li>
+                        <li><a href="#middleman">Shërbimi i Ndërmjetësit</a></li>
+                        <li><a href="#payments">Pagesat</a></li>
+                        <li><a href="#features">Karakteristikat</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Burimet</h4>
+                    <ul>
+                        <li><a href="#">Dokumentim</a></li>
+                        <li><a href="#">Hyrja në API</a></li>
+                        <li><a href="#">Asistencë</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Lidhu</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 CVGuard. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
